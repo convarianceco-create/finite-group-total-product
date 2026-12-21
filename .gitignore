@@ -1,5 +1,1 @@
-**/.lake/
-**/.verify/
-**/__pycache__/
-lean/records/*
-!lean/records/baseline/
+/.lake/

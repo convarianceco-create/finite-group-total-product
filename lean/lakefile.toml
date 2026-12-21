@@ -1,7 +1,0 @@
-name = "TotalProductVerification"
-version = "1.0.0"
-
-[[require]]
-name = "mathlib"
-scope = "leanprover-community"
-rev = "v4.35.0"

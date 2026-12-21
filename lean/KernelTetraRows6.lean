@@ -1,4 +1,0 @@
-import KernelTetraRows6Part0
-import KernelTetraRows6Part1
-import KernelTetraRows6Part2
-import KernelTetraRows6Part3

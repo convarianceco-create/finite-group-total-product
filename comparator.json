@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FiniteGroupTotalProduct.global_sharp",
+    "FiniteGroupTotalProduct.score_le_Cstar",
+    "FiniteGroupTotalProduct.least_score_bound",
+    "FiniteGroupTotalProduct.unique_max_of_sharp",
+    "FiniteGroupTotalProduct.attained",
+    "FiniteGroupTotalProduct.iso_iff",
+    "FiniteGroupTotalProduct.classify_iff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

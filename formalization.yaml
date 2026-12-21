@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: A sharp global bound for the product of all elements of a finite group in random order
+  description: >-
+    Multiply each element of a finite group G exactly once in a uniformly random
+    order. Let D(G) be the largest absolute pointwise deviation of the product
+    distribution from the uniform distribution on the coset fixed by
+    abelianization. This formalization determines the best universal upper bound
+    on 3^(3|G|/8) D(G), given by an exact rational constant. It exhibits and
+    distinguishes the four equality groups of order 144, proves that the
+    identity is the unique maximizing point in each equality group, and
+    gives a uniform strict bound of 2.021551 at all other orders. The four
+    groups also exhaust the order-144 groups with quaternion derived subgroup.
+  authors: [convariance]
+  responsible_maintainers: [convariance]
+  license: MIT
+sources:
+  - title: A sharp global bound for the product of all elements of a finite group in random order
+    authors: [convariance]
+    id: "Hexagon 2612.05356"
+    type: paper
+    location: Global theorem in Section 1 and the classification of the order-144 groups
+    relationship: formalizes
+    note: Manuscript submitted to Hexagon and awaiting review. Its identifier and status are reported by the maintainer.
+  - title: Multiplying all the elements in a group
+    authors: [A. Ostrov]
+    id: https://mathoverflow.net/questions/353905/multiplying-all-the-elements-in-a-group
+    type: web discussion
+    relationship: background
+    note: Asks about the multiplicities of products of permutations of all group elements.
+  - title: On the product of all elements in a finite group
+    authors: [J. Dénes, P. Hermann]
+    id: https://doi.org/10.1016/S0304-0208(08)73257-2
+    type: paper
+    relationship: background
+    note: Describes the set of possible products.
+classification:
+  arxiv: [math.GR, math.PR]
+status:
+  scope: The sharp global result, strict gap, and classification and uniqueness claims selected in comparator.json.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: FiniteGroupTotalProduct.global_sharp
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: FiniteGroupTotalProduct.least_score_bound
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: FiniteGroupTotalProduct.unique_max_of_sharp
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: FiniteGroupTotalProduct.iso_iff
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: FiniteGroupTotalProduct.classify_iff
+      file: Solution.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI models in Codex, including GPT-6.2 Sol for Lean proofs and the port"]
+      framework: OpenAI Codex
+      tool_setup: Lean 4 and mathlib, with generated integer certificates checked by Lean.
+      prompting_notes: OpenAI models generated the mathematical arguments and Lean formalization, and prepared the registry-facing port. The human maintainer directs the project and takes responsibility for the submission.
+fidelity:
+  divergences: >-
+    The selected equality statement names the four isomorphism classes
+    explicitly. The manuscript also describes equality through a
+    projective representation condition. The separate results on maxima at
+    prescribed orders and asymptotic expansions are outside this submission.
+review:
+  status: unchecked
+  notes: >-
+    The maintainer reports that neither the original mathematics nor the Lean
+    formalization has undergone human verification. Lean checking is a
+    mechanical check of the formal statements. The manuscript is pending review.
+
+related_formalizations:
+  - id: https://github.com/convarianceco-create/finite-group-total-product/tree/3f4dca4c943d2a70b86fbbccf93f0f1cc53b1b66
+    relationship: adapts
+    note: Earlier kernel-checked version of this same proof, released by the same maintainer. This commit contains the complete port for Comparator.
